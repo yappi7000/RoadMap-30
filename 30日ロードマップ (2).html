@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30日 + 3ヶ月ロードマップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-400: #378ADD;
+    --blue-800: #0C447C;
+    --teal-50: #E1F5EE;
+    --teal-400: #1D9E75;
+    --teal-800: #085041;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-800: #3C3489;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-600: #5F5E5A;
+    --gray-900: #2C2C2A;
+    --text: #1a1a18;
+    --text-sub: #5a5a56;
+    --text-muted: #9a9a94;
+    --bg: #faf9f6;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ヘッダー */
+  .header {
+    text-align: center;
+    padding: 3rem 1.5rem 2.5rem;
+    margin-bottom: 2.5rem;
+    background: var(--gray-900);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.015) 20px,
+      rgba(255,255,255,0.015) 40px
+    );
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .header-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .header-title .accent {
+    color: #FAC775;
+  }
+
+  .header-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .header-goals {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .goal-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.07);
+  }
+
+  /* フェーズ */
+  .phase { margin-bottom: 2rem; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+  }
+
+  .phase-a { background: var(--blue-50); }
+  .phase-b { background: var(--teal-50); }
+  .phase-c { background: var(--purple-50); }
+
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+
+  .num-a { background: var(--blue-800); color: #fff; }
+  .num-b { background: var(--teal-800); color: #fff; }
+  .num-c { background: var(--purple-800); color: #fff; }
+
+  .phase-info { flex: 1; }
+
+  .phase-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .name-a { color: var(--blue-800); }
+  .name-b { color: var(--teal-800); }
+  .name-c { color: var(--purple-800); }
+
+  .phase-range {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ステップカード */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+
+  .step-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+
+  .step-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .step-index {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .idx-a { background: var(--blue-50); color: var(--blue-800); }
+  .idx-b { background: var(--teal-50); color: var(--teal-800); }
+  .idx-c { background: var(--purple-50); color: var(--purple-800); }
+
+  .step-body { flex: 1; min-width: 0; }
+
+  .step-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.75;
+  }
+
+  /* ゴールボックス */
+  .goal-box {
+    background: var(--gray-900);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.015) 20px,
+      rgba(255,255,255,0.015) 40px
+    );
+  }
+
+  .goal-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .goal-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .goal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .goal-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FAC775;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .goal-check svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .goal-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .goal-bottom {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* セクション区切り */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 2rem;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+  .section-divider-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* ゴール後目標設定 */
+  .target-section {
+    margin-bottom: 2.5rem;
+  }
+  .target-header {
+    background: #FEF3D0;
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .target-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #854F0B;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .target-header-text { flex: 1; }
+  .target-header-title { font-size: 15px; font-weight: 700; color: #633806; }
+  .target-header-sub { font-size: 12px; color: #854F0B; margin-top: 2px; }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .target-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    transition: box-shadow 0.2s;
+  }
+  .target-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .target-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .target-card-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .target-card-num .unit { font-size: 14px; font-weight: 500; color: var(--text-sub); }
+  .target-card-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  /* 3ヶ月ロードマップ */
+  .month-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .month-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1rem 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .month-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .icon-1 { background: #FAECE7; color: #712B13; }
+  .icon-2 { background: #E1F5EE; color: #085041; }
+  .icon-3 { background: #EEEDFE; color: #3C3489; }
+
+  .month-meta { flex: 1; }
+  .month-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .month-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .month-kpi {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .kpi-num { font-size: 18px; font-weight: 700; color: var(--text); }
+  .kpi-num .kpi-unit { font-size: 12px; font-weight: 500; color: var(--text-sub); }
+  .kpi-label { font-size: 11px; color: var(--text-muted); }
+
+  .month-body { padding: 1rem 1.25rem; }
+  .month-tasks { display: flex; flex-direction: column; gap: 8px; }
+
+  .task-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .task-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dot-1 { background: #D85A30; }
+  .dot-2 { background: #1D9E75; }
+  .dot-3 { background: #7F77DD; }
+
+  .task-text { font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+  .task-text strong { color: var(--text); font-weight: 500; }
+
+  .month-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .month-footer-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .month-footer-value { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* 最終ゴール */
+  .final-box {
+    background: var(--gray-900);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.015) 20px,
+      rgba(255,255,255,0.015) 40px
+    );
+  }
+  .final-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .final-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .final-title .accent { color: #FAC775; }
+
+  .final-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .final-stat {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 0.875rem 1rem;
+    text-align: center;
+  }
+  .final-stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FAC775;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .final-stat-num .su { font-size: 12px; font-weight: 500; }
+  .final-stat-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+  .final-message {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  @media (max-width: 480px) {
+    .header-title { font-size: 26px; }
+    .header-goals { gap: 8px; }
+    .goal-pill { font-size: 11px; }
+    .final-stats { grid-template-columns: repeat(3, 1fr); }
+    .final-stat-num { font-size: 16px; }
+    .target-card-num { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <p class="header-eyebrow">完全再現マニュアル</p>
+    <h1 class="header-title">0円生活スタート<br><span class="accent">30日ロードマップ</span></h1>
+    <p class="header-desc">スキルなし・知識なしでOK。<br>「順番」通りに動くだけで3つが全部手に入る。</p>
+    <div class="header-goals">
+      <span class="goal-pill">固定費 → ポイント</span>
+      <span class="goal-pill">ホテル 0円</span>
+      <span class="goal-pill">MNP → 現金</span>
+    </div>
+  </div>
+
+  <!-- フェーズ1 -->
+  <div class="phase">
+    <div class="phase-header phase-a">
+      <span class="phase-num num-a">PHASE 1</span>
+      <div class="phase-info">
+        <p class="phase-name name-a">土台づくり — クレカとポイントを整える</p>
+        <p class="phase-range">1〜10日目</p>
+      </div>
+    </div>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-index idx-a">01</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 1〜2</p>
+          <p class="step-title">固定費をリストアップする</p>
+          <p class="step-desc">電気・スマホ・サブスクなど毎月払っているものを書き出す。クレカ払いに変えられるものを確認するだけでOK。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-a">02</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 3〜5</p>
+          <p class="step-title">ポイント還元率の高いクレカを1枚決める</p>
+          <p class="step-desc">複数持つより1枚に集中。年会費・還元率・ホテルとの相性で選ぶ。申し込みまで完了させる。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-a">03</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 6〜8</p>
+          <p class="step-title">固定費の支払いをクレカに切り替える</p>
+          <p class="step-desc">書き出したリストを1件ずつ変更するだけ。これで自動でポイントが貯まる仕組みが完成する。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-a">04</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 9〜10</p>
+          <p class="step-title">ポイントの使い道を決める</p>
+          <p class="step-desc">宿泊に使うかマイルに変えるか方針を固める。目標のホテルを1件決めておくとモチベが続きやすい。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- フェーズ2 -->
+  <div class="phase">
+    <div class="phase-header phase-b">
+      <span class="phase-num num-b">PHASE 2</span>
+      <div class="phase-info">
+        <p class="phase-name name-b">ホテル0円化 — ポイントで泊まる</p>
+        <p class="phase-range">11〜20日目</p>
+      </div>
+    </div>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-index idx-b">05</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 11〜13</p>
+          <p class="step-title">ホテルプログラムに会員登録する</p>
+          <p class="step-desc">マリオット・IHG・ヒルトンなど主要チェーンを確認。クレカと連携できるものを優先する。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-b">06</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 14〜16</p>
+          <p class="step-title">ポイント宿泊の予約を入れる</p>
+          <p class="step-desc">まず1泊だけでOK。予約〜宿泊の流れを1回体験することが大事。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-b">07</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 17〜20</p>
+          <p class="step-title">実際に泊まって0円を体験・記録する</p>
+          <p class="step-desc">本来いくらかかったかを記録する。「払わなくてよかった金額」が可視化されると次の行動が加速する。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- フェーズ3 -->
+  <div class="phase">
+    <div class="phase-header phase-c">
+      <span class="phase-num num-c">PHASE 3</span>
+      <div class="phase-info">
+        <p class="phase-name name-c">現金化 — MNPで収入を作る</p>
+        <p class="phase-range">21〜30日目</p>
+      </div>
+    </div>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-index idx-c">08</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 21〜23</p>
+          <p class="step-title">MNPキャッシュバックの仕組みを理解する</p>
+          <p class="step-desc">キャリア乗り換え時に発生するキャッシュバック・ポイントの種類を調べる。条件・縛り期間は必ず確認。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-c">09</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 24〜26</p>
+          <p class="step-title">乗り換え先を比較して決める</p>
+          <p class="step-desc">還元額だけでなく月額料金・縛り期間込みで計算する。純利益が最大になる乗り換え先を選ぶ。</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-index idx-c">10</div>
+        <div class="step-body">
+          <p class="step-meta">DAY 27〜30</p>
+          <p class="step-title">MNP手続きをして現金を受け取る</p>
+          <p class="step-desc">手続き自体は30分以内。初回の現金受け取りで「自分にも再現できる」という実感が生まれる。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ゴール -->
+  <div class="goal-box">
+    <p class="goal-box-title">30日後のゴール</p>
+    <div class="goal-items">
+      <div class="goal-item">
+        <div class="goal-check">
+          <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 5L4 7.5L8.5 2.5" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="goal-text">固定費が自動でポイントに変わっている</p>
+      </div>
+      <div class="goal-item">
+        <div class="goal-check">
+          <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 5L4 7.5L8.5 2.5" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="goal-text">ホテル0円宿泊を体験済み</p>
+      </div>
+      <div class="goal-item">
+        <div class="goal-check">
+          <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.5 5L4 7.5L8.5 2.5" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="goal-text">MNPで初回現金を受け取り済み</p>
+      </div>
+    </div>
+    <p class="goal-bottom">この3つが全部揃った状態がスタートライン。<br>あとは繰り返すだけで収入が積み上がっていく。</p>
+  </div>
+
+  <!-- セクション区切り -->
+  <div class="section-divider">
+    <span class="section-divider-label">NEXT STAGE</span>
+  </div>
+
+  <!-- ゴール後の目標設定 -->
+  <div class="target-section">
+    <div class="target-header">
+      <span class="target-badge">TARGET</span>
+      <div class="target-header-text">
+        <p class="target-header-title">ゴール後に目指す数字</p>
+        <p class="target-header-sub">3ヶ月で現実的に到達できるライン</p>
+      </div>
+    </div>
+    <div class="target-grid">
+      <div class="target-card">
+        <p class="target-card-label">MONTHLY CASH</p>
+        <p class="target-card-num">5<span class="unit">万円〜</span></p>
+        <p class="target-card-desc">MNP × 複数回 + ポイント換金で積み上げる月間現金収入</p>
+      </div>
+      <div class="target-card">
+        <p class="target-card-label">HOTEL COST</p>
+        <p class="target-card-num">0<span class="unit">円</span></p>
+        <p class="target-card-desc">ポイントとステータスを活用し、宿泊費を実質ゼロに維持する</p>
+      </div>
+      <div class="target-card">
+        <p class="target-card-label">FIXED COST RATIO</p>
+        <p class="target-card-num">80<span class="unit">%回収</span></p>
+        <p class="target-card-desc">固定費の8割以上をポイントで相殺できる状態を作る</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- セクション区切り -->
+  <div class="section-divider">
+    <span class="section-divider-label">3 MONTH ROADMAP</span>
+  </div>
+
+  <!-- 3ヶ月ロードマップ -->
+
+  <!-- 1ヶ月目 -->
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-icon icon-1">M1</div>
+      <div class="month-meta">
+        <p class="month-title">仕組みを「完成」させる月</p>
+        <p class="month-sub">1ヶ月目 ／ 30日ロードマップの完走</p>
+      </div>
+      <div class="month-kpi">
+        <p class="kpi-num">1〜2<span class="kpi-unit">万円</span></p>
+        <p class="kpi-label">目安収入</p>
+      </div>
+    </div>
+    <div class="month-body">
+      <div class="month-tasks">
+        <div class="task-row">
+          <div class="task-dot dot-1"></div>
+          <p class="task-text"><strong>クレカ切り替え完了</strong>：固定費の支払いを1枚に集約。毎月自動でポイントが貯まる状態にする。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-1"></div>
+          <p class="task-text"><strong>ホテル0円を1回体験</strong>：ポイント宿泊を実際に経験し、仕組みを体で覚える。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-1"></div>
+          <p class="task-text"><strong>MNP初回完了</strong>：1回乗り換えて現金を受け取る。条件・タイミングの感覚をつかむ。</p>
+        </div>
+      </div>
+      <div class="month-footer">
+        <span class="month-footer-label">MILESTONE</span>
+        <span class="month-footer-value">「自分にも再現できる」という実感を持つ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2ヶ月目 -->
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-icon icon-2">M2</div>
+      <div class="month-meta">
+        <p class="month-title">仕組みを「拡張」する月</p>
+        <p class="month-sub">2ヶ月目 ／ 収入源を複数に増やす</p>
+      </div>
+      <div class="month-kpi">
+        <p class="kpi-num">3〜5<span class="kpi-unit">万円</span></p>
+        <p class="kpi-label">目安収入</p>
+      </div>
+    </div>
+    <div class="month-body">
+      <div class="month-tasks">
+        <div class="task-row">
+          <div class="task-dot dot-2"></div>
+          <p class="task-text"><strong>MNPを複数回まわす</strong>：家族・パートナーの回線も活用し、乗り換え収入を増やす。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-2"></div>
+          <p class="task-text"><strong>クレカを戦略的に追加</strong>：入会ボーナスが大きいカードを計画的に申し込む。ポイントを一気に積み増す。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-2"></div>
+          <p class="task-text"><strong>ホテルステータスを意識する</strong>：宿泊回数を管理してステータス取得を視野に入れる。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-2"></div>
+          <p class="task-text"><strong>収支を記録する習慣を作る</strong>：ポイント残高・現金収入・固定費の削減額を月ごとに可視化する。</p>
+        </div>
+      </div>
+      <div class="month-footer">
+        <span class="month-footer-label">MILESTONE</span>
+        <span class="month-footer-value">月3万円以上の副収入を安定させる</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3ヶ月目 -->
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-icon icon-3">M3</div>
+      <div class="month-meta">
+        <p class="month-title">仕組みを「自動化」する月</p>
+        <p class="month-sub">3ヶ月目 ／ 手間を減らして収入を最大化</p>
+      </div>
+      <div class="month-kpi">
+        <p class="kpi-num">5<span class="kpi-unit">万円〜</span></p>
+        <p class="kpi-label">目安収入</p>
+      </div>
+    </div>
+    <div class="month-body">
+      <div class="month-tasks">
+        <div class="task-row">
+          <div class="task-dot dot-3"></div>
+          <p class="task-text"><strong>MNPのルーティンを確立</strong>：最適な乗り換えタイミングを把握し、カレンダーで管理して自動的に回す。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-3"></div>
+          <p class="task-text"><strong>ポイントの出口戦略を固める</strong>：宿泊・マイル・キャッシュバックへの最適ルートを決めて無駄ゼロにする。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-3"></div>
+          <p class="task-text"><strong>発信で収入源を増やす</strong>：X・LINEで自分の再現記録を発信し、アフィリエイトや相談収入につなげる。</p>
+        </div>
+        <div class="task-row">
+          <div class="task-dot dot-3"></div>
+          <p class="task-text"><strong>次の3ヶ月計画を立てる</strong>：収支実績をもとに目標を上方修正。月10万円ラインを視野に入れる。</p>
+        </div>
+      </div>
+      <div class="month-footer">
+        <span class="month-footer-label">MILESTONE</span>
+        <span class="month-footer-value">月5万円超えを安定させ、発信収入の1本目を作る</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 最終ゴール -->
+  <div class="final-box">
+    <p class="final-eyebrow">3 MONTHS GOAL</p>
+    <p class="final-title">3ヶ月後、<span class="accent">生活コストが<br>ほぼゼロになっている</span></p>
+    <div class="final-stats">
+      <div class="final-stat">
+        <p class="final-stat-num">5<span class="su">万円〜</span></p>
+        <p class="final-stat-label">月間現金収入</p>
+      </div>
+      <div class="final-stat">
+        <p class="final-stat-num">0<span class="su">円</span></p>
+        <p class="final-stat-label">ホテル宿泊費</p>
+      </div>
+      <div class="final-stat">
+        <p class="final-stat-num">80<span class="su">%</span></p>
+        <p class="final-stat-label">固定費の回収率</p>
+      </div>
+    </div>
+    <p class="final-message">特別なスキルもツールも不要。<br>「順番」と「繰り返し」だけで、誰でも到達できる。<br>まず30日、動いてみることがすべての始まり。</p>
+  </div>
+
+</div>
+</body>
+</html>
